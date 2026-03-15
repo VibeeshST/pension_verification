@@ -1,0 +1,42 @@
+spring:
+  application:
+    name: pension-verification-api
+
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:mysql://localhost:3306/pension_verification?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
+    username: ${SPRING_DATASOURCE_USERNAME:root}
+    password: ${SPRING_DATASOURCE_PASSWORD:root}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql,classpath:schema-fragmented.sql
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.MySQLDialect
+    open-in-view: false
+
+server:
+  port: ${PORT:8080}
+  servlet:
+    context-path: /api
+
+# JWT (change in production)
+jwt:
+  secret: ${JWT_SECRET:your-256-bit-secret-key-for-signing-change-in-production-min-32-chars}
+  expiration-ms: 86400000
+
+# CORS will be configured in code for frontend origin
+logging:
+  level:
+    com.pension: DEBUG
+    org.springframework.security: DEBUG

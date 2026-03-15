@@ -1,0 +1,10 @@
+# Dependencies and build outputs (don't copy these to another laptop)
+frontend/node_modules
+frontend/dist
+backend/target
+
+# IDE and OS
+.idea
+.vscode
+.DS_Store
+*.log
